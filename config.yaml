@@ -1,0 +1,73 @@
+skill:
+  id: a-share-financial-analysis
+  name: A股财报分析助手
+
+data_sources:
+  primary: eastmoney
+  company_info_fallback: false
+  structured:
+    eastmoney: true
+    sina: true
+  pdf_fallback:
+    enabled: true
+    provider: cninfo
+    max_reports_to_try: 3
+  cache:
+    enabled: true
+    ttl_hours: 168
+    dir: data/cache
+  request:
+    timeout_seconds: 30
+    retry: 2
+    sleep_seconds: 0.6
+
+analysis:
+  default_depth: standard
+  annual_years: 5
+  quarterly_periods: 8
+  peer_count: 5
+  report_scope: 合并报表
+  unit: yuan
+  continue_on_reconcile_warning: true
+  strict_reconcile_by_default: false
+
+peers:
+  auto_match: true
+  prefer_eastmoney_peer_comparison: true
+  manual: []
+
+thresholds:
+  reconcile:
+    balance_sheet_abs_tolerance: 1000000
+    balance_sheet_rel_tolerance: 0.005
+    profit_abs_tolerance: 1000000
+    profit_rel_tolerance: 0.03
+    cash_abs_tolerance: 50000000
+    cash_rel_tolerance: 0.5
+  quality:
+    net_cash_to_profit_warn: 1.0
+    net_cash_to_profit_severe: 0.6
+    non_recurring_profit_ratio_warn: 0.25
+    gross_margin_change_warn: 0.05
+    cash_received_to_revenue_warn: 0.85
+  red_flags:
+    receivable_growth_minus_revenue_growth: 0.20
+    inventory_growth_minus_revenue_growth: 0.20
+    growth_balance_to_revenue_materiality: 0.05
+    other_receivable_to_assets: 0.05
+    goodwill_to_assets: 0.15
+    debt_cash_double_high_to_assets: 0.25
+    high_interest_debt_to_ebitda: 4.0
+  models:
+    beneish_m_score_warning: -1.78
+    altman_z_distress: 1.81
+    altman_z_grey: 2.99
+
+llm:
+  enabled: false
+  provider: openai-compatible
+  base_url: https://api.openai.com/v1
+  api_key_env: OPENAI_API_KEY
+  model: gpt-4.1
+  temperature: 0.2
+  timeout_seconds: 60
